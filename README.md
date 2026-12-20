@@ -53,4 +53,6 @@ These repositories hold a copy of some of these files and need updating by hand 
 
 ## License
 
-The design tokens, the style guide and the rest of the code here are under the [Apache License 2.0](LICENSE). The Gremio name and the files in `logo/` are not: see [TRADEMARKS.md](TRADEMARKS.md) for how you can use them.
+- The design tokens, the style guide and the rest of the code are under the [Apache License 2.0](LICENSE).
+- The logo files in `logo/` are under [CC BY 4.0](logo/LICENSE): you can reuse them as long as you credit Gremio.
+- Neither license lets you use the Gremio name or logo as your own mark. [TRADEMARKS.md](TRADEMARKS.md) explains what you can and can't do with them.
