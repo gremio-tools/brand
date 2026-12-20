@@ -1,7 +1,5 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="logo/gremio-logo-dark.svg">
-  <img src="logo/gremio-logo.svg" alt="Gremio" height="56">
-</picture>
+<img src="logo/gremio-logo.svg#gh-light-mode-only" alt="Gremio" height="56">
+<img src="logo/gremio-logo-dark.svg#gh-dark-mode-only" alt="Gremio" height="56">
 
 # Gremio brand
 
