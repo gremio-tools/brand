@@ -49,4 +49,4 @@ Link `tokens/tokens.css` and build with the role variables (`--bg`, `--text`, `-
 These repositories hold a copy of some of these files and need updating by hand when the brand changes, until the brand is published as a package:
 
 - [`.github`](https://github.com/gremio-tools/.github): the organization profile
-- [`website`](https://github.com/gremio-tools/website): [gremio.tools](https://gremio.tools)
+- [`gremio-tools.github.io`](https://github.com/gremio-tools/gremio-tools.github.io): [gremio.tools](https://gremio.tools)
