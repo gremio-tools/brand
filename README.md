@@ -50,3 +50,7 @@ These repositories hold a copy of some of these files and need updating by hand 
 
 - [`.github`](https://github.com/gremio-tools/.github): the organization profile
 - [`gremio-tools.github.io`](https://github.com/gremio-tools/gremio-tools.github.io): [gremio.tools](https://gremio.tools)
+
+## License
+
+The design tokens, the style guide and the rest of the code here are under the [Apache License 2.0](LICENSE). The Gremio name and the files in `logo/` are not: see [TRADEMARKS.md](TRADEMARKS.md) for how you can use them.
