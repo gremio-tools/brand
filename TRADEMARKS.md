@@ -5,7 +5,7 @@ Two different things apply to Gremio's brand, and you need both:
 - **Copyright** says what you can do with the files. The logo files in [`logo/`](logo/) are under [Creative Commons Attribution 4.0](logo/LICENSE) (CC BY 4.0): you can copy, share and adapt them, as long as you credit Gremio. Everything else in this repository, including the design tokens, is under the [Apache License 2.0](LICENSE).
 - **Trademark** says what you can use the name and logo *for*. The licenses above don't grant any right to use the Gremio name or logo as a mark. That's what the rules below are for.
 
-They cover the name "Gremio", the names of its tools (Gubia, Gramil, Galga) when used for software, and the logo in any form.
+They cover the name "Gremio", the names of its tools (Gubia, Gramil, Galga) when used for software, their icons, and the logo in any form.
 
 ## Crediting the logo
 

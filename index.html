@@ -77,10 +77,14 @@
 
   /* Tools */
   .tools { width: 100%; border-collapse: collapse; }
-  .tools th, .tools td { text-align: left; vertical-align: baseline; padding: var(--space-4) var(--space-4) var(--space-4) 0; border-bottom: 1px solid var(--border); }
+  .tools th, .tools td { text-align: left; vertical-align: middle; padding: var(--space-4) var(--space-4) var(--space-4) 0; border-bottom: 1px solid var(--border); }
   .tools th { font-weight: 500; color: var(--text-muted); font-size: var(--text-sm); }
   .tools td:first-child { font-family: var(--font-display); font-weight: 500; font-size: var(--text-xl); white-space: nowrap; }
   .tools small { display: block; color: var(--text-muted); font-size: var(--text-sm); }
+  .tool-name { display: inline-flex; align-items: center; gap: var(--space-3, 12px); }
+  .tool-icon { width: 32px; height: 32px; flex: none; }
+  .tool-icon .i { fill: var(--text); }
+  .tool-icon .a { fill: var(--accent); }
   .status { display: inline-flex; align-items: center; gap: var(--space-2); white-space: nowrap; font-size: var(--text-sm); }
   .status::before { content: ""; width: 10px; height: 10px; border-radius: var(--radius-round); background: var(--cardenillo); }
   .status.planned::before { background: none; box-shadow: inset 0 0 0 2px var(--boj); }
@@ -166,12 +170,12 @@
     <div>
       <div class="scroll">
         <table class="tools">
-          <thead><tr><th>Tool</th><th>What it's for</th><th>Status</th></tr></thead>
+          <thead><tr><th>Name</th><th>What it's for</th><th>Status</th></tr></thead>
           <tbody>
-            <tr><td>Gremio</td><td>Run the organization, its projects and the development lifecycle.<small>The guild</small></td><td><span class="status">Available</span></td></tr>
-            <tr><td>Gubia</td><td>Build tasks that are already defined.<small>The gouge</small></td><td><span class="status">Available</span></td></tr>
-            <tr><td>Gramil</td><td>Discover features and shape product changes before they become tasks.<small>The marking gauge</small></td><td><span class="status planned">Planned</span></td></tr>
-            <tr><td>Galga</td><td>Operate and manage infrastructure.<small>The gauge</small></td><td><span class="status planned">Planned</span></td></tr>
+            <tr><td><span class="tool-name"><svg class="tool-icon" viewBox="8 8 84 84" aria-hidden="true"><path class="i" d="M75.46 24.54A36 36 0 1 0 84.58 60H71.82A24 24 0 1 1 66.97 33.03Z"/><path class="a" d="M85 44H60L48 50L60 56H85Z"/></svg>Gremio</span></td><td>What you install: one stack for your company, with its organizations, people, projects and rules.<small>The guild</small></td><td><span class="status">Available</span></td></tr>
+            <tr><td><span class="tool-name"><svg class="tool-icon" viewBox="0 0 48 48" aria-hidden="true"><rect class="i" x="31" y="7" width="12" height="31" rx="2"/><rect class="i" x="4" y="15" width="29" height="6" rx="1.5"/><path class="a" d="M6 21H13L9.5 29Z"/><rect class="a" x="3" y="29" width="25" height="4" rx="1"/></svg>Gramil</span></td><td>Mark what to build: discover features and shape product changes before they become work.<small>The marking gauge</small></td><td><span class="status planned">Planned</span></td></tr>
+            <tr><td><span class="tool-name"><svg class="tool-icon" viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-45 24 24)"><rect class="i" x="-2" y="17.5" width="22" height="13" rx="6.5"/><rect class="i" x="21.5" y="19" width="3.5" height="10" rx="1"/><path class="a" d="M26.5 20.5H41L50 24L41 27.5H26.5Z"/></g></svg>Gubia</span></td><td>Carve it with your apprentice: build the code with your agents, and decide its shape.<small>The gouge</small></td><td><span class="status">Available</span></td></tr>
+            <tr><td><span class="tool-name"><svg class="tool-icon" viewBox="0 0 48 48" aria-hidden="true"><defs><mask id="galga-a" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48"><rect width="48" height="48" fill="#fff"/><rect x="9" y="33" width="34" height="7" rx="3.5" transform="rotate(-30 12.5 36.5)" stroke="#000" stroke-width="4"/><circle cx="12.5" cy="36.5" r="2.5"/></mask><mask id="galga-b" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48"><rect width="48" height="48" fill="#fff"/><rect x="9" y="33" width="34" height="7" rx="3.5" transform="rotate(-58 12.5 36.5)" stroke="#000" stroke-width="4"/><circle cx="12.5" cy="36.5" r="2.5"/></mask><mask id="galga-h" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48"><rect width="48" height="48" fill="#fff"/><circle cx="12.5" cy="36.5" r="2.5"/></mask></defs><rect class="i" mask="url(#galga-a)" x="9" y="33" width="34" height="7" rx="3.5" transform="rotate(-4 12.5 36.5)"/><rect class="i" mask="url(#galga-b)" x="9" y="33" width="34" height="7" rx="3.5" transform="rotate(-30 12.5 36.5)"/><rect class="a" mask="url(#galga-h)" x="9" y="33" width="34" height="7" rx="3.5" transform="rotate(-58 12.5 36.5)"/></svg>Galga</span></td><td>Measure what runs: operate and watch your infrastructure.<small>The gauge</small></td><td><span class="status planned">Planned</span></td></tr>
           </tbody>
         </table>
       </div>

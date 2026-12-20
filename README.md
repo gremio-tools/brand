@@ -17,6 +17,7 @@ Open [`index.html`](index.html) in a browser for the style guide.
 | `logo/gremio-wordmark.svg` | The name on its own, without the symbol |
 | `logo/gremio-avatar.svg` | Square avatar: the symbol on ink |
 | `logo/favicon.svg` | Favicon that follows the browser's light or dark theme |
+| `logo/tools/gramil.svg`, `gubia.svg`, `galga.svg` | Tool icons, following the light or dark theme |
 | `logo/png/` | PNG exports of the above, for places that don't take SVG |
 | `tokens/tokens.css` | Colours, type, spacing and shape as CSS custom properties |
 | `index.html` | The style guide |
