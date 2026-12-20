@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gremio style guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens/tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  html { color-scheme: light dark; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font-family: var(--font-text); font-size: var(--text-base); line-height: var(--leading-text); }
+  main { max-width: 1080px; margin: 0 auto; padding: var(--space-16) var(--space-8) var(--space-24); }
+
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: var(--leading-tight); margin: 0; }
+  h1 { font-size: clamp(2.25rem, 6vw, var(--text-4xl)); letter-spacing: -0.02em; max-width: 16ch; }
+  h2 { font-size: var(--text-xl); }
+  h3 { font-size: var(--text-lg); }
+  p { margin: 0; max-width: var(--measure); }
+  a { color: var(--link); text-underline-offset: 0.2em; }
+  a:focus-visible, button:focus-visible { outline: var(--rule) solid var(--accent); outline-offset: 3px; }
+  code, pre { font-family: var(--font-mono); font-size: var(--text-sm); }
+
+  .intro { display: grid; gap: var(--space-8); padding-bottom: var(--space-16); }
+  .intro img { height: 56px; width: auto; justify-self: start; }
+  .intro p { font-size: var(--text-lg); color: var(--text-muted); }
+  .logo-dark { display: none; }
+  @media (prefers-color-scheme: dark) { .logo-light { display: none; } .logo-dark { display: block; } }
+
+  .part { display: grid; grid-template-columns: 200px 1fr; gap: var(--space-8);
+          padding: var(--space-12) 0; border-top: var(--rule) solid var(--text); }
+  .part > div { display: grid; gap: var(--space-6); min-width: 0; }
+  .note { color: var(--text-muted); font-size: var(--text-sm); }
+  @media (max-width: 720px) { .part { grid-template-columns: 1fr; gap: var(--space-4); } }
+
+  /* Logo */
+  .plates { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+  .plate { display: grid; place-items: center; height: 180px; border-radius: var(--radius); }
+  .plate img { height: 64px; }
+  .plate.light { background: var(--papel); border: 1px solid var(--linea); }
+  .plate.dark { background: var(--tinta); border: 1px solid var(--linea-oscura); }
+  @media (max-width: 720px) { .plates { grid-template-columns: 1fr; } }
+
+  /* Colour */
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-4); }
+  .swatch { display: grid; gap: var(--space-2); align-content: start; }
+  .chip { height: 88px; border-radius: var(--radius); border: 1px solid var(--border); }
+  .swatch strong { font-family: var(--font-display); font-weight: 500; font-size: var(--text-lg); }
+  .swatch span { color: var(--text-muted); font-size: var(--text-sm); }
+
+  /* Type */
+  .specimen { display: grid; gap: var(--space-2); padding-bottom: var(--space-6); border-bottom: 1px solid var(--border); }
+  .specimen:last-child { border-bottom: 0; padding-bottom: 0; }
+  .display { font-family: var(--font-display); font-weight: 500; font-size: var(--text-3xl); line-height: var(--leading-tight); letter-spacing: -0.02em; }
+  .mono { font-family: var(--font-mono); }
+
+  /* The blade */
+  .button { display: inline-block; font: 500 var(--text-base)/1 var(--font-display); letter-spacing: 0.01em;
+            padding: var(--space-4) calc(var(--space-6) + var(--blade)) var(--space-4) var(--space-6);
+            background: var(--accent); color: var(--tinta); text-decoration: none; border: 0; cursor: pointer;
+            clip-path: polygon(0 0, calc(100% - var(--blade)) 0, 100% 50%, calc(100% - var(--blade)) 100%, 0 100%);
+            transition: padding-left 120ms ease; }
+  .button:hover { padding-left: calc(var(--space-6) + 4px); }
+  .button.quiet { background: none; color: var(--text); clip-path: none; padding: var(--space-4) 0;
+                  text-decoration: underline; text-decoration-thickness: var(--rule); text-underline-offset: 0.35em; }
+  .button.quiet:hover { padding-left: 0; color: var(--accent-text); }
+  @media (prefers-reduced-motion: reduce) { .button { transition: none; } }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-6); }
+
+  .cut { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); max-width: var(--measure); }
+  .cut li { display: grid; grid-template-columns: 22px 1fr; gap: var(--space-3); align-items: baseline; }
+  .cut li::before { content: ""; width: 22px; height: 8px; background: var(--accent); transform: translateY(-1px);
+                    clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 50%, calc(100% - 7px) 100%, 0 100%); }
+
+  /* Tools */
+  .tools { width: 100%; border-collapse: collapse; }
+  .tools th, .tools td { text-align: left; vertical-align: baseline; padding: var(--space-4) var(--space-4) var(--space-4) 0; border-bottom: 1px solid var(--border); }
+  .tools th { font-weight: 500; color: var(--text-muted); font-size: var(--text-sm); }
+  .tools td:first-child { font-family: var(--font-display); font-weight: 500; font-size: var(--text-xl); white-space: nowrap; }
+  .tools small { display: block; color: var(--text-muted); font-size: var(--text-sm); }
+  .status { display: inline-flex; align-items: center; gap: var(--space-2); white-space: nowrap; font-size: var(--text-sm); }
+  .status::before { content: ""; width: 10px; height: 10px; border-radius: var(--radius-round); background: var(--cardenillo); }
+  .status.planned::before { background: none; box-shadow: inset 0 0 0 2px var(--boj); }
+  .scroll { overflow-x: auto; }
+
+  pre { margin: 0; padding: var(--space-6); background: var(--tinta); color: var(--papel); border-radius: var(--radius); overflow-x: auto; line-height: 1.6; }
+  pre .c { color: var(--papel-suave); }
+  pre .a { color: var(--almagre-claro); }
+</style>
+</head>
+<body>
+<main>
+  <header class="intro">
+    <img class="logo-light" src="logo/gremio-logo.svg" alt="Gremio">
+    <img class="logo-dark" src="logo/gremio-logo-dark.svg" alt="Gremio">
+    <h1>Tools for the craft of software.</h1>
+    <p>The visual basics for Gremio: what the logo is made of, and how to carry it into a README, a landing page or a tool's interface.</p>
+  </header>
+
+  <section class="part">
+    <h2>Logo</h2>
+    <div>
+      <div class="plates">
+        <div class="plate light"><img src="logo/gremio-logo.svg" alt="Gremio logo on paper"></div>
+        <div class="plate dark"><img src="logo/gremio-logo-dark.svg" alt="Gremio logo on ink"></div>
+      </div>
+      <p>The G is cut by a gouge blade. Use the full logo wherever there is room and the symbol alone for avatars and favicons. Keep clear space around it equal to the height of the blade, and never recolour the blade.</p>
+    </div>
+  </section>
+
+  <section class="part">
+    <h2>Colour</h2>
+    <div>
+      <div class="swatches">
+        <div class="swatch"><div class="chip" style="background:var(--tinta)"></div><strong>Tinta</strong><span>#1E1A17. Ink: text and the mark.</span></div>
+        <div class="swatch"><div class="chip" style="background:var(--papel)"></div><strong>Papel</strong><span>#F4EEE4. Paper: backgrounds.</span></div>
+        <div class="swatch"><div class="chip" style="background:var(--almagre)"></div><strong>Almagre</strong><span>#D2542A. Red ochre: the blade, one action per screen.</span></div>
+        <div class="swatch"><div class="chip" style="background:var(--acero)"></div><strong>Acero</strong><span>#55656F. Steel: links, secondary detail.</span></div>
+        <div class="swatch"><div class="chip" style="background:var(--boj)"></div><strong>Boj</strong><span>#D9B45B. Boxwood: planned, highlights.</span></div>
+        <div class="swatch"><div class="chip" style="background:var(--cardenillo)"></div><strong>Cardenillo</strong><span>#35705F. Verdigris: available, success.</span></div>
+      </div>
+      <p>Almagre is the red ochre carpenters and masons used to snap a layout line. It marks where to act, so it appears once per view. As small text it needs the darker <code>--almagre-oscuro</code> on paper and the lighter <code>--almagre-claro</code> on ink.</p>
+    </div>
+  </section>
+
+  <section class="part">
+    <h2>Type</h2>
+    <div>
+      <div class="specimen">
+        <div class="display">Made by hand, checked twice</div>
+        <p class="note">Jost 500, for headings. A geometric face with the same round bowls and square cuts as the logo's letters.</p>
+      </div>
+      <div class="specimen">
+        <p>Each tool does one job and takes its name from a hand tool. A gouge carves, a marking gauge scribes the line before the cut, and a gauge checks the piece against its tolerance.</p>
+        <p class="note">IBM Plex Sans 400, for running text. Lines stay under 66 characters.</p>
+      </div>
+      <div class="specimen">
+        <p class="mono">gubia run task-142 --review</p>
+        <p class="note">IBM Plex Mono 400, for code and commands only.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="part">
+    <h2>The blade</h2>
+    <div>
+      <p>The pointed end of the blade is the one shape borrowed from the logo. It points at the next step: the main action of a page, and the items of a list.</p>
+      <div class="actions">
+        <a class="button" href="#">Read the docs</a>
+        <a class="button quiet" href="#">View on GitHub</a>
+      </div>
+      <ul class="cut">
+        <li>Open source, from the first commit.</li>
+        <li>Built for teams that write software with AI.</li>
+        <li>One tool per job, sharing one definition of the company.</li>
+      </ul>
+      <p class="note">Everything else has square corners with a 2px radius. Only true circles, such as status dots, are round.</p>
+    </div>
+  </section>
+
+  <section class="part">
+    <h2>Tools</h2>
+    <div>
+      <div class="scroll">
+        <table class="tools">
+          <thead><tr><th>Tool</th><th>What it's for</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Gremio</td><td>Run the organization, its projects and the development lifecycle.<small>The guild</small></td><td><span class="status">Available</span></td></tr>
+            <tr><td>Gubia</td><td>Build tasks that are already defined.<small>The gouge</small></td><td><span class="status">Available</span></td></tr>
+            <tr><td>Gramil</td><td>Discover features and shape product changes before they become tasks.<small>The marking gauge</small></td><td><span class="status planned">Planned</span></td></tr>
+            <tr><td>Galga</td><td>Operate and manage infrastructure.<small>The gauge</small></td><td><span class="status planned">Planned</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="part">
+    <h2>Using the tokens</h2>
+    <div>
+<pre><span class="c">/* Link tokens.css, then build with roles, not raw colours */</span>
+.card {
+  background: var(<span class="a">--surface</span>);
+  color: var(<span class="a">--text</span>);
+  border: 1px solid var(<span class="a">--border</span>);
+  border-radius: var(<span class="a">--radius</span>);
+  padding: var(<span class="a">--space-6</span>);
+}</pre>
+      <p class="note">Roles switch with the reader's light or dark setting. Set <code>data-theme="light"</code> or <code>"dark"</code> on the root element to force one.</p>
+    </div>
+  </section>
+</main>
+</body>
+</html>
